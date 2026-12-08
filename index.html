@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b070d">
+<title>XXXORA | Discover Creators</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b070d;color:#fff;font-family:Georgia,serif}
+header{padding:20px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #302431;position:sticky;top:0;background:#100a12;z-index:5}
+.logo{font-size:30px;font-weight:bold;letter-spacing:3px}
+.logo span{color:#ec3c9c}
+button{cursor:pointer;font-family:inherit}
+.btn{border:1px solid #514052;background:transparent;color:white;padding:13px 20px;border-radius:30px;font-size:15px}
+.primary{background:linear-gradient(100deg,#ed2995,#9945e9);border:0;color:white;padding:14px 25px;border-radius:30px;font-weight:bold}
+.hero{text-align:center;padding:85px 20px 55px;background:radial-gradient(ellipse at center,#32102d 0%,#0b070d 70%)}
+.tag{color:#ed70b7;letter-spacing:5px;font-size:13px;font-weight:bold}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.15;margin:25px auto}
+h1 span{color:#ec4ba9}
+.hero p{font-size:19px;color:#c7b9c7;line-height:1.7;max-width:650px;margin:20px auto 30px}
+.search{display:flex;gap:12px;max-width:650px;margin:40px auto 25px}
+input,select{background:#1b1420;border:1px solid #403243;color:white;padding:16px;border-radius:14px;width:100%;font-size:15px}
+.filters{display:flex;gap:12px;overflow-x:auto;padding:15px 5%;white-space:nowrap}
+.filter{padding:12px 22px;border-radius:30px;background:#1b1420;color:white;border:1px solid #443346}
+.filter.active{background:linear-gradient(100deg,#ed2995,#9945e9);border:0}
+section{padding:25px 5% 55px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h2{font-size:32px}
+.muted{color:#a99baa}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.video{background:#18111c;border:1px solid #352638;border-radius:17px;overflow:hidden}
+.thumb{height:190px;background:linear-gradient(135deg,#72245f,#21112f,#a33d70);display:grid;place-items:center;position:relative}
+.thumb:nth-child(2){background:linear-gradient(135deg,#9c315f,#24102c)}
+.play{height:55px;width:55px;border-radius:50%;background:white;color:#30102c;display:grid;place-items:center;font-size:23px}
+.video-info{padding:17px}
+.video-info h3{margin:0 0 10px}
+.video-info p{color:#b9aabb;font-size:14px}
+.pill{display:inline-block;background:#352035;color:#f08ac1;padding:6px 11px;border-radius:20px;font-size:12px}
+.empty{display:none;text-align:center;padding:30px;color:#bcaebe}
+footer{text-align:center;padding:35px 15px;border-top:1px solid #302431;color:#a99baa;line-height:2}
+.modal{display:none;position:fixed;inset:0;background:#000d;z-index:10;overflow:auto;padding:25px 12px}
+.panel{max-width:620px;margin:30px auto;background:#1a121e;border:1px solid #443346;border-radius:22px;padding:28px}
+.panel h2{margin-top:0}
+.field{margin:18px 0}
+.field label{display:block;margin-bottom:9px}
+.check{display:flex;gap:10px;align-items:flex-start;line-height:1.5;margin:18px 0}
+.check input{width:auto;margin-top:5px}
+.close{float:right}
+.notice{font-size:13px;color:#bcaebe;line-height:1.6}
+@media(max-width:750px){.grid{grid-template-columns:repeat(2,1fr)}.thumb{height:145px}h2{font-size:26px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:12px}.thumb{height:125px}.video-info{padding:11px}.video-info h3{font-size:15px}.logo{font-size:24px}.btn{padding:10px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">XXX<span>ORA</span></div>
+ <div>
+  <button class="btn" onclick="openModal('creator')">Creator upload</button>
+  <button class="btn" onclick="openModal('admin')">Admin</button>
+ </div>
+</header>
+
+<div class="hero">
+ <div class="tag">ADULTS ONLY · 18+</div>
+ <h1>Your space for<br><span>creator-led</span> video.</h1>
+ <p>Discover original videos from verified adult creators. A community built on consent, clear ownership and respect.</p>
+ <button class="primary" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'})">Explore XXXORA</button>
+ <div class="search">
+  <input id="search" placeholder="Search videos or creators..." oninput="filterVideos()">
+  <button class="primary" onclick="filterVideos()">Search</button>
+ </div>
+</div>
+
+<div class="filters">
+ <button class="filter active" onclick="setCategory('All',this)">All videos</button>
+ <button class="filter" onclick="setCategory('Trending',this)">Trending</button>
+ <button class="filter" onclick="setCategory('Latest',this)">Latest</button>
+ <button class="filter" onclick="setCategory('Lifestyle',this)">Lifestyle</button>
+ <button class="filter" onclick="setCategory('Behind the scenes',this)">Behind the scenes</button>
+</div>
+
+<section id="gallery">
+ <div class="section-head">
+  <h2>Discover videos</h2>
+  <span class="muted">Approved listings</span>
+ </div>
+ <div class="grid" id="videoGrid">
+  <article class="video" data-category="Latest" data-name="featured creator">
+   <div class="thumb"><span class="pill" style="position:absolute;top:12px;left:12px">Latest</span><div class="play">▶</div></div>
+   <div class="video-info"><h3>Featured Creator</h3><p>Verified creator · Demo listing</p><span class="pill">Latest</span></div>
+  </article>
+  <article class="video" data-category="Behind the scenes" data-name="behind scenes">
+   <div class="thumb"><span class="pill" style="position:absolute;top:12px;left:12px">Behind the scenes</span><div class="play">▶</div></div>
+   <div class="video-info"><h3>Behind the Scenes</h3><p>Verified creator · Demo listing</p><span class="pill">Exclusive</span></div>
+  </article>
+  <article class="video" data-category="Trending" data-name="creator spotlight">
+   <div class="thumb"><div class="play">▶</div></div>
+   <div class="video-info"><h3>Creator Spotlight</h3><p>Verified creator · Demo listing</p><span class="pill">Trending</span></div>
+  </article>
+  <article class="video" data-category="Lifestyle" data-name="lifestyle stories">
+   <div class="thumb"><div class="play">▶</div></div>
+   <div class="video-info"><h3>Lifestyle Stories</h3><p>Verified creator · Demo listing</p><span class="pill">Lifestyle</span></div>
+  </article>
+ </div>
+ <div class="empty" id="empty">No videos found.</div>
+</section>
+
+<footer>
+ <div class="logo">XXX<span>ORA</span></div>
+ <p>Adults only · 18+ · Consent matters</p>
+ <p>About · Privacy · Terms · Contact · Content removal</p>
+ <p>© 2026 XXXORA. All rights reserved.</p>
+</footer>
+
+<div class="modal" id="creator">
+ <div class="panel">
+  <button class="btn close" onclick="closeModal('creator')">Close</button>
+  <h2>Creator submission</h2>
+  <p class="notice">Submit only content you created or have documented permission to distribute. All people shown must be adults with documented consent. Submissions remain pending until admin approval.</p>
+  <form onsubmit="submitCreator(event)">
+   <div class="field"><label>Video title</label><input id="title" required></div>
+   <div class="field"><label>Creator/display name</label><input id="creatorName" required></div>
+   <div class="field"><label>Category</label>
+    <select id="category"><option>Latest</option><option>Trending</option><option>Lifestyle</option><option>Behind the scenes</option></select>
+   </div>
+   <div class="field"><label>Select video file</label><input type="file" id="videoFile" accept="video/*" required></div>
+   <label class="check"><input type="checkbox" id="rights" required><span>I confirm I am 18+, everyone shown is an adult, and I have documented consent and distribution rights.</span></label>
+   <button class="primary" type="submit">Submit for approval</button>
+  </form>
+  <p class="notice" id="submitMessage"></p>
+ </div>
+</div>
+
+<div class="modal" id="admin">
+ <div class="panel">
+  <button class="btn close" onclick="closeModal('admin')">Close</button>
+  <h2>Admin dashboard</h2>
+  <p class="notice">Demo dashboard. Real admin authentication and server-side moderation must be configured before launch.</p>
+  <div id="adminList">No pending submissions in this browser.</div>
+ </div>
+</div>
+
+<div class="modal" id="age">
+ <div class="panel" style="text-align:center">
+  <div class="logo">XXX<span>ORA</span></div>
+  <h2>Are you 18 or older?</h2>
+  <p class="notice">This website is intended only for adults aged 18 and above.</p>
+  <button class="primary" onclick="acceptAge()">Yes, I am 18+</button>
+  <button class="btn" onclick="location.href='https://www.google.com'">No, leave</button>
+ </div>
+</div>
+
+<script>
+let currentCategory='All';
+let submissions=[];
+
+function openModal(id){document.getElementById(id).style.display='block'}
+function closeModal(id){document.getElementById(id).style.display='none'}
+
+function acceptAge(){
+ sessionStorage.setItem('xxxoraAge','yes');
+ closeModal('age');
+}
+
+if(!sessionStorage.getItem('xxxoraAge'))openModal('age');
+
+function setCategory(category,button){
+ currentCategory=category;
+ document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ filterVideos();
+}
+
+function filterVideos(){
+ const q=document.getElementById('search').value.toLowerCase();
+ let count=0;
+ document.querySelectorAll('.video').forEach(card=>{
+  const category=card.dataset.category;
+  const name=card.dataset.name;
+  const match=(currentCategory==='All'||category===currentCategory)&&(!q||name.includes(q)||category.toLowerCase().includes(q));
+  card.style.display=match?'block':'none';
+  if(match)count++;
+ });
+ document.getElementById('empty').style.display=count?'none':'block';
+}
+
+function submitCreator(event){
+ event.preventDefault();
+ const file=document.getElementById('videoFile').files[0];
+ if(!file)return;
+ if(file.size>100*1024*1024){
+  alert('Demo file limit is 100 MB.');
+  return;
+ }
+ const item={
+  title:document.getElementById('title').value,
+  creator:document.getElementById('creatorName').value,
+  category:document.getElementById('category').value,
+  filename:file.name,
+  status:'Pending'
+ };
+ submissions.push(item);
+ document.getElementById('submitMessage').textContent='Submission details saved in this browser demo. Video file has NOT been uploaded.';
+ document.getElementById('adminList').innerHTML=submissions.map((s,i)=>'<p>'+s.title+' — '+s.creator+' — '+s.status+'</p>').join('');
+}
+</script>
+</body>
+</html>
